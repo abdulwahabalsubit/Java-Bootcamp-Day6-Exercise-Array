@@ -1,26 +1,15 @@
 void main() {
+/* 1.Write a Java program to test if the first and the last element of an array of integers are same.
+The length of the array must be greater than or equal to 2
+Test Data:
+array = 50, -20, 0, 30, 40, 60, 10
+Sample Output: false */
 
-/*
-6. Write a program that test the equality of two arrays.
-[2,3,6,6,4] [2,3,6,6,4]
-Sample Output: true
- */
+    int[] array = {50, -20, 0, 30, 40, 60, 10};
+    System.out.println();
+    System.out.println("test if the first and the last element are same");
+    System.out.println(array[0] == array[array.length - 1]);
+    if (array.length < 2)
+        System.out.println("The length of the array must be greater than or equal to 2");
 
-
-    int firstArray[] = {2, 3, 6, 6, 4};
-    int secodArray[] = {2, 3, 6, 6, 4};
-    boolean checkSize;
-    boolean checkIsEqual = false;
-
-    for (int i = 0; i < firstArray.length; i++) {
-        if (firstArray[i] != secodArray[i]) {
-            checkIsEqual = false;
-            break;
-        } else
-            checkIsEqual = true;
-    }
-    if (checkIsEqual)
-        System.out.println("Sample Output: true");
-    else
-        System.out.println("Sample Output: false");
 }
