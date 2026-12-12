@@ -11,8 +11,7 @@ Sample Output: false
 
     System.out.println("test if the first and the last element are same");
     System.out.println(array[0] == array[array.length - 1]);
-    if (array.length < 2)
-        System.out.println("The length of the array must be greater than or equal to 2");
+    if (array.length < 2) System.out.println("The length of the array must be greater than or equal to 2");
 
     System.out.println();
     System.out.println("======================================");
@@ -38,8 +37,7 @@ Original Array:
     System.out.println("count of list: " + countNumbers + "\ntotal of numbers: " + totalNumbers + "\nThe average of the said array is: " + averageNumbers);
 
     for (int number : numbers) {
-        if (number > averageNumbers)
-            numberGreaterAverage.add(number + "");
+        if (number > averageNumbers) numberGreaterAverage.add(number + "");
     }
     System.out.println("The numbers in the said array that are greater than the average are:");
     System.out.println(numberGreaterAverage);
@@ -57,37 +55,46 @@ Sample Output:
 Larger value between first and last element: 40
 */
     int indexOfLargeNumber = 0;
+    int largeNumber = 0;
     int[] lNumbers = {20, 30, 40};
-    for (int lNumber : lNumbers) {
-        if (lNumber > indexOfLargeNumber)
-            indexOfLargeNumber = lNumber;
 
+    for (int i = 0; i < lNumbers.length; i++) {
+        if (lNumbers[0] > lNumbers[lNumbers.length - 1]) {
+            indexOfLargeNumber = i;
+            largeNumber = lNumbers[i];
+            break;
+        } else {
+            indexOfLargeNumber = lNumbers.length - 1;
+            largeNumber = lNumbers[i];
+            break;
+        }
     }
-    larger value between first and last element
-    System.out.println("Larger value between first and last element:" + indexOfLargeNumber);
+
+    System.out.println("Larger value between first and last element is: " + largeNumber + " in index " + indexOfLargeNumber);
 
     System.out.println();
     System.out.println("======================================");
     System.out.println();
 
-    /*
-4.Write a Java program to swap the first and last elements of an array and create a new array.
-Original Array:
-[20, 30, 40]
+/*
+4- Write a Java program to swap the first and last elements of an array and create a new array.
+Original Array: [20, 30, 40]
 Sample Output:
 New array after swapping the first and last elements: [40, 30, 20]
  */
 
     int[] numbersBeforeSwap = {20, 30, 40};
-    ArrayList<Integer> numbersAfterSwap = new ArrayList<>();
-    int arrayLingth = numbersBeforeSwap.length - 1;
-    swap the first and last elements
-    // this for loop to swap numbers
-    for (int i = arrayLingth; i >= 0; i--) {
-        numbersAfterSwap.add(numbersBeforeSwap[i]);
-    }
+    int arrayLingth = numbersBeforeSwap.length;
+    int[] numbersAfterSwap = new int[arrayLingth];
 
-    System.out.print("New array after swapping the first and last elements: " +numbersAfterSwap);
+    for (int i = 0; i < numbersBeforeSwap.length; i++) {
+        if (i == 0) numbersAfterSwap[i] = numbersBeforeSwap[numbersBeforeSwap.length - 1];
+        else if (i == numbersBeforeSwap.length - 1) numbersAfterSwap[i] = numbersBeforeSwap[0];
+        else numbersAfterSwap[i] = numbersBeforeSwap[i];
+    }System.out.print("New array after swapping the first and last elements: ");
+    for (int i = 0; i < numbersAfterSwap.length; i++) {
+        System.out.print( numbersAfterSwap[i] +" ");
+    }
 
     System.out.println();
     System.out.println("======================================");
@@ -101,13 +108,11 @@ Sample Output:
 [3,1,5,9,7,2,40,4,10]
  */
 
-
     int mixNumber[] = {2, 3, 40, 1, 5, 9, 4, 10, 7};
     int newArrayLingth = mixNumber.length;
     int numbersAfterSorted[] = new int[newArrayLingth];
     int oddIndex = 0;
     int evenIndex = newArrayLingth - 1;
-//    ArrayList<Integer> numbersAfterSorted = new ArrayList<>(newArrayLingth);
 
     for (int i = 0; i < mixNumber.length; i++) {
         if (mixNumber[i] % 2 == 1) {
@@ -120,8 +125,7 @@ Sample Output:
 
     }
     for (int i = 0; i < numbersAfterSorted.length; i++) {
-        if (i < numbersAfterSorted.length - 1)
-            System.out.print(numbersAfterSorted[i] + ",");
+        if (i < numbersAfterSorted.length - 1) System.out.print(numbersAfterSorted[i] + ",");
         else System.out.print(numbersAfterSorted[i]);
     }
 
@@ -146,21 +150,10 @@ Sample Output: true
         if (firstArray[i] != secodArray[i]) {
             checkIsEqual = false;
             break;
-        } else
-            checkIsEqual = true;
+        } else checkIsEqual = true;
     }
-    if (checkIsEqual)
-        System.out.println("Sample Output: true");
-    else
-        System.out.println("Sample Output: false");
-
-
-
-
-
-
-
-
+    if (checkIsEqual) System.out.println("Sample Output: true");
+    else System.out.println("Sample Output: false");
 
 
 }
